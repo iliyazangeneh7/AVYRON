@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07070b">
+<title>AVYRON — Beyond the Digital Dimension</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#07070b;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--text:#f4f1ff;--muted:#a8a2ba;--violet:#9b69ff;--pink:#ef70d5;--cyan:#76e5ff;--mx:50vw;--my:50vh}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,system-ui,sans-serif;overflow-x:hidden;cursor:none}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-3;background:radial-gradient(600px circle at var(--mx) var(--my),rgba(129,75,255,.13),transparent 60%),radial-gradient(900px circle at 10% 10%,rgba(36,123,170,.10),transparent 55%),radial-gradient(900px circle at 90% 80%,rgba(171,51,150,.09),transparent 55%),#07070b}
+#universe{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.noise{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+.cursor,.cursor-aura{position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;z-index:3001;transform:translate(-50%,-50%);mix-blend-mode:screen}
+.cursor{width:5px;height:5px;background:#fff;box-shadow:0 0 14px 5px #b58aff}
+.cursor-aura{width:34px;height:34px;border:1px solid rgba(202,167,255,.75);box-shadow:0 0 28px rgba(151,99,255,.28),inset 0 0 14px rgba(151,99,255,.15);transition:width .25s,height .25s,border-color .25s}
+.cursor-aura.active{width:66px;height:66px;border-color:#f1a9ff}
+.trail{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:999;background:radial-gradient(circle,#fff,rgba(165,112,255,.5) 45%,transparent 75%);animation:fade .65s linear forwards}
+@keyframes fade{to{opacity:0;transform:scale(4)}}
+header{position:fixed;top:18px;left:5%;right:5%;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:11px 16px 11px 20px;border:1px solid var(--line);border-radius:18px;background:rgba(12,11,19,.58);backdrop-filter:blur(24px) saturate(160%);box-shadow:0 15px 55px #0006}
+.brand{font-size:20px;font-weight:900;letter-spacing:3px;direction:ltr;background:linear-gradient(100deg,#fff,#b99aff 48%,#76e5ff);-webkit-background-clip:text;color:transparent}
+nav{display:flex;gap:26px}nav a{color:#c8c2d7;text-decoration:none;font-size:13px;transition:.25s}nav a:hover{color:white;text-shadow:0 0 15px var(--violet)}
+.header-cta,.btn{border:1px solid rgba(191,155,255,.42);background:linear-gradient(120deg,rgba(135,87,255,.25),rgba(84,205,255,.08));color:white;border-radius:12px;padding:10px 17px;text-decoration:none;font:inherit;font-size:13px;cursor:none;box-shadow:inset 0 1px #ffffff20,0 0 30px #8757ff18;transition:transform .25s,box-shadow .25s}
+.header-cta:hover,.btn:hover{box-shadow:0 0 35px #9664ff55,inset 0 0 20px #ffffff12;transform:translateY(-3px)}
+main{position:relative}.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:145px 22px 90px;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;width:min(70vw,760px);aspect-ratio:1;border-radius:50%;z-index:-1;background:conic-gradient(from 40deg,transparent,#9e65ff55,transparent,#5bdfff33,transparent,#e66be455,transparent);filter:blur(45px);animation:orbit 22s linear infinite}
+.hero:after{content:"";position:absolute;width:min(49vw,500px);aspect-ratio:1;border:1px solid #b78cff22;border-radius:50%;box-shadow:0 0 80px #8757ff19,inset 0 0 80px #8757ff10;z-index:-1;animation:pulse 5s ease-in-out infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.09);opacity:.45}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 13px;border:1px solid #c5a6ff38;background:#ffffff08;border-radius:99px;color:#d7c6ff;font-size:11px;letter-spacing:1px}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:#a98aff;box-shadow:0 0 14px #a98aff;animation:blink 1.5s infinite}@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(54px,11vw,132px);line-height:.98;margin:28px 0 18px;font-weight:900;letter-spacing:-5px;direction:ltr;background:linear-gradient(110deg,#fff 5%,#c9b0ff 35%,#8c83ff 58%,#83eaff 83%,#fff);background-size:220% auto;-webkit-background-clip:text;color:transparent;animation:shine 8s linear infinite;filter:drop-shadow(0 0 34px #9d72ff24)}
+@keyframes shine{to{background-position:220% center}}
+.hero p{max-width:650px;color:#b8b2c8;font-size:clamp(14px,2vw,18px);line-height:2;margin:0 auto 28px}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn.primary{background:linear-gradient(110deg,#8959ef,#b15bdb 55%,#5a9ee8);border:0;box-shadow:0 8px 40px #935fff55}
+.scroll-hint{position:absolute;bottom:25px;color:#777187;font-size:10px;letter-spacing:2px;display:flex;gap:10px;align-items:center;direction:ltr}.scroll-hint:after{content:"";width:45px;height:1px;background:linear-gradient(90deg,transparent,#a98aff)}
+.portal-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%);width:min(70vw,760px);height:min(70vw,760px);z-index:-1;pointer-events:none;perspective:900px}
+.portal{position:absolute;inset:18%;border-radius:50%;border:1px solid #c6a5ff38;transform:rotateX(68deg) rotateZ(-20deg);box-shadow:0 0 35px #9e6dff25,inset 0 0 45px #9e6dff20;animation:portal 13s linear infinite}
+.portal:nth-child(2){inset:25%;transform:rotateX(68deg) rotateZ(35deg);border-color:#7be8ff38;animation-direction:reverse;animation-duration:17s}.portal:nth-child(3){inset:32%;transform:rotateX(68deg) rotateZ(85deg);border-color:#f18ce438;animation-duration:21s}
+@keyframes portal{to{rotate:0 0 1 360deg}}
+section.content{max-width:1180px;margin:auto;padding:100px 24px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}.kicker{color:#b99aff;font-size:11px;letter-spacing:2px;direction:ltr}.section-head h2{font-size:clamp(28px,5vw,48px);margin:8px 0 0}.section-head p{max-width:390px;color:var(--muted);font-size:13px;line-height:1.9;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.glass{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.018));backdrop-filter:blur(22px) saturate(140%);box-shadow:0 20px 70px #0005,inset 0 1px #ffffff12;transform-style:preserve-3d;transition:border-color .35s,box-shadow .35s;will-change:transform}
+.glass:before{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(400px circle at var(--lx,50%) var(--ly,50%),rgba(178,140,255,.18),transparent 45%);transition:opacity .3s;pointer-events:none}.glass:hover:before{opacity:1}.glass:hover{border-color:#b99aff65;box-shadow:0 25px 90px #0008,0 0 35px #8e62ff20,inset 0 1px #ffffff22}
+.feature{padding:27px;min-height:230px}.feature .icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:linear-gradient(145deg,#a77aff33,#6ce4ff12);border:1px solid #c9aaff33;box-shadow:0 0 28px #9865ff20;margin-bottom:25px}.feature h3{margin:0 0 9px;font-size:17px}.feature p{margin:0;color:#a8a2b8;font-size:12px;line-height:2}
+.feature .number{position:absolute;top:22px;left:24px;color:#777087;font-size:10px;direction:ltr}
+.showcase{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}.showcase-main{min-height:350px;padding:32px;display:flex;flex-direction:column;justify-content:space-between}.orb{width:170px;height:170px;margin:12px auto 0;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0 1%,#c5a5ff 4%,#7d49cf 18%,#20132f 48%,#08070d 68%);box-shadow:inset -22px -25px 45px #000,0 0 35px #9c66ff66,0 0 100px #874aff35;position:relative;animation:float 7s ease-in-out infinite}.orb:after{content:"";position:absolute;inset:-18px;border:1px solid #c5a5ff35;border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 25px #a878ff22;animation:orbit 12s linear infinite}@keyframes float{50%{transform:translateY(-13px) rotate(8deg)}}
+.showcase-side{display:grid;gap:16px}.mini{padding:25px;min-height:165px}.mini strong{font-size:28px;display:block;direction:ltr}.mini span{color:#aaa3bc;font-size:12px}.bar{height:5px;border-radius:10px;background:#ffffff12;margin-top:19px;overflow:hidden}.bar i{display:block;width:78%;height:100%;background:linear-gradient(90deg,#9565ff,#70dfff);box-shadow:0 0 14px #9b69ff;animation:load 3s ease-in-out infinite alternate}@keyframes load{to{width:94%}}
+.article{padding:0;min-height:290px;display:flex;flex-direction:column}.article-visual{height:145px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 70%,#8154ca88,transparent 35%),linear-gradient(130deg,#17102a,#0c1724 55%,#1d1028)}.article-visual:before,.article-visual:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #c8a4ff45;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotateX(65deg);box-shadow:0 0 35px #a77aff22}.article-visual:after{width:110px;height:110px;transform:translate(-50%,-50%) rotateX(65deg) rotateZ(50deg);border-color:#76e5ff55}.article-body{padding:20px}.article-body small{color:#b99aff;font-size:10px}.article-body h3{font-size:16px;margin:8px 0}.article-body p{color:#a8a2b8;font-size:12px;line-height:1.9;margin:0 0 13px}.read{color:#d8c8ff;font-size:12px;text-decoration:none}
+.newsletter{padding:45px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#8c58dc22,transparent 65%),linear-gradient(140deg,#ffffff0b,#ffffff03)}.newsletter h2{font-size:clamp(24px,4vw,40px);margin:0 0 10px}.newsletter p{color:#aaa3bc;font-size:13px}.subscribe{display:flex;max-width:470px;margin:25px auto 0;gap:8px}.subscribe input{flex:1;min-width:0;background:#ffffff0b;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:white;font:inherit;outline:none}.subscribe input:focus{border-color:#b99aff88;box-shadow:0 0 20px #9664ff22}
+footer{padding:35px 6%;border-top:1px solid #ffffff12;display:flex;justify-content:space-between;gap:20px;align-items:center;color:#817b91;font-size:11px}footer b{color:#c9b4ff;letter-spacing:2px;direction:ltr}
+.reveal{opacity:0;transform:translateY(35px) scale(.98);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.reveal.visible{opacity:1;transform:none}
+.portal-transition{position:fixed;inset:0;z-index:9999;pointer-events:none;display:grid;place-items:center;background:radial-gradient(circle,#a16aff 0%,#25113e 15%,#050509 70%);clip-path:circle(0% at 50% 50%);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}.portal-transition.go{clip-path:circle(150% at 50% 50%)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);padding:12px 18px;border:1px solid #b99aff55;border-radius:12px;background:#151020ee;backdrop-filter:blur(18px);color:#eee;z-index:500;opacity:0;transition:.3s;font-size:12px}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){nav{display:none}.grid{grid-template-columns:1fr 1fr}.showcase{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.portal-wrap{width:100vw;height:100vw}}
+@media(max-width:540px){body{cursor:auto}.cursor,.cursor-aura{display:none}header{top:9px;left:4%;right:4%;padding:9px 12px}.brand{font-size:17px}.header-cta{font-size:11px;padding:8px 11px}.hero{min-height:90vh;padding-top:120px}h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}.feature{min-height:190px}.showcase-main{min-height:290px}.newsletter{padding:30px 18px}.subscribe{flex-direction:column}footer{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.header-actions{display:flex;align-items:center;gap:10px}.header-search{background:#ffffff09;color:#e8ddff;border:1px solid #c5a6ff38;border-radius:12px;padding:10px 13px;font:inherit;font-size:12px;cursor:pointer}
+.journal-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 22px}
+.journal-search{display:flex;align-items:center;gap:10px;min-width:220px;max-width:330px;flex:1;background:#ffffff09;border:1px solid var(--line);border-radius:12px;padding:0 14px;color:#c5a6ff}
+.journal-search input{width:100%;background:none;border:0;outline:0;color:#fff;padding:13px 0;font:inherit;font-size:12px}
+.journal-filters{display:flex;gap:7px;flex-wrap:wrap}.filter-chip{background:#ffffff08;border:1px solid var(--line);color:#c5bfd3;border-radius:99px;padding:8px 13px;font:inherit;font-size:10px;cursor:pointer;transition:.2s}
+.filter-chip:hover,.filter-chip.active{background:#9b69ff25;border-color:#b99aff88;color:#eadfff}
+.journal-grid .article{min-height:320px}.article-visual{display:grid;place-items:center}.article-visual span{font:700 45px 'Space Grotesk';color:#ffffff24;text-shadow:0 0 35px #a77aff55}
+.article-body{display:flex;flex-direction:column;align-items:flex-start;flex:1}.article-body .read{margin-top:auto;padding-top:12px;cursor:pointer}
+.journal-empty{text-align:center;padding:35px;color:#aaa3bc;border:1px dashed var(--line);border-radius:16px}
+.category-card{padding:25px;text-align:right;color:#fff;cursor:pointer;min-height:160px}.category-card>span{display:block;color:#c6a7ff;font-size:27px;margin-bottom:16px}.category-card b{display:block;font-size:16px}.category-card small{display:block;color:#a8a2b8;margin-top:6px;font-size:11px}.category-card i{position:absolute;left:22px;top:24px;color:#b99aff;font-style:normal}
+.about-panel{padding:clamp(25px,5vw,55px);background:radial-gradient(ellipse at 85% 10%,#9b69ff20,transparent 55%),linear-gradient(145deg,#ffffff0b,#ffffff03)}
+.about-panel h2{font-size:clamp(28px,5vw,45px);margin:14px 0}.about-panel p{max-width:760px;color:#b8b2c8;font-size:14px;line-height:2.3}.about-points{display:flex;gap:22px;flex-wrap:wrap;margin-top:25px;color:#d4c3ff;font-size:12px}
+.newsletter-note{display:block;color:#8f899e;font-size:10px;margin-top:13px}
+.reader-modal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:22px}.reader-modal.open{display:flex}
+.reader-backdrop{position:absolute;inset:0;background:#030308df;backdrop-filter:blur(16px)}
+.reader-window{position:relative;width:min(850px,100%);max-height:88vh;overflow:auto;padding:clamp(24px,5vw,55px);z-index:1;transform:translateY(25px);animation:readerIn .35s ease forwards}
+@keyframes readerIn{to{transform:translateY(0)}}
+.reader-close{float:left;background:#ffffff0b;border:1px solid var(--line);color:#e8ddff;border-radius:9px;padding:9px 13px;cursor:pointer;font:inherit;font-size:11px}
+.reader-window h2{font-size:clamp(25px,4vw,39px);line-height:1.7;margin:30px 0 12px}
+.reader-meta{font-size:11px;color:#a99fbd;border-bottom:1px solid var(--line);padding-bottom:18px}
+.reader-content{font-size:14px;line-height:2.5;color:#d2cddd}.reader-content h3{color:#c9b2ff;font-size:20px;margin:30px 0 5px}.reader-content p{margin:12px 0}.reader-content ul{padding-right:22px}
+.save-article{margin-top:25px}.save-article.saved{background:#4b337b}
+@media(max-width:800px){.header-actions{gap:6px}.header-search{font-size:10px;padding:8px}.journal-tools{align-items:stretch}.journal-search{max-width:none;flex-basis:100%}}
+@media(max-width:540px){.header-search{display:none}.reader-modal{padding:8px}.reader-window{max-height:94vh;padding:22px}.about-points{gap:12px;flex-direction:column}}
+
+
+/* AVYRON comedy zone */
+.comedy-zone{position:relative;overflow:hidden;margin:70px auto 55px;padding:clamp(22px,4vw,48px);border:1px solid rgba(239,112,213,.25);border-radius:28px;background:radial-gradient(ellipse at 10% 0%,rgba(239,112,213,.16),transparent 42%),radial-gradient(ellipse at 90% 100%,rgba(118,229,255,.12),transparent 42%),rgba(255,255,255,.045);box-shadow:0 20px 80px #0005}
+.comedy-zone:after{content:'🤣';position:absolute;left:5%;top:24px;font-size:clamp(38px,7vw,76px);opacity:.12;transform:rotate(-18deg);pointer-events:none}
+.comedy-zone .kicker{color:var(--pink)}.comedy-zone h2{font-size:clamp(27px,4vw,44px);margin:8px 0}.comedy-intro{color:var(--muted);max-width:720px;line-height:2}
+.joke-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:25px 0}.joke-card{padding:17px;border:1px solid var(--line);border-radius:18px;background:#ffffff08;line-height:1.9}.joke-card b{display:block;color:var(--cyan);margin-bottom:5px}
+.comedy-form{display:grid;grid-template-columns:minmax(0,1fr) 2fr auto;gap:10px;margin:22px 0}.comedy-form input,.comedy-form textarea{min-width:0;width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#ffffff0b;color:var(--text);font:inherit;outline:none}.comedy-form textarea{resize:vertical;min-height:50px}.comedy-form input:focus,.comedy-form textarea:focus{border-color:var(--pink)}
+.comedy-comments{display:grid;gap:10px;margin-top:18px}.comedy-comment{padding:15px 17px;border:1px solid var(--line);border-radius:15px;background:#ffffff08}.comedy-comment strong{color:var(--pink)}.comedy-comment p{margin:7px 0 0;line-height:1.9;overflow-wrap:anywhere}.comedy-empty{color:var(--muted);padding:15px;border:1px dashed var(--line);border-radius:14px}.comedy-foot{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:680px){.comedy-form{grid-template-columns:1fr}.comedy-zone:after{display:none}}
+
+
+/* AVYRON ADMIN */
+.admin-launch{background:#ffffff08;color:#cdbaff;border:1px solid #b99aff44;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+.admin-overlay{position:fixed;inset:0;z-index:10001;background:#05040beF;backdrop-filter:blur(20px);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.admin-overlay.open{display:flex}.admin-box{width:min(760px,100%);max-height:90vh;overflow:auto;padding:25px;border:1px solid #b99aff44;border-radius:22px;background:linear-gradient(145deg,#191329f5,#090910f8);box-shadow:0 25px 100px #000b,0 0 55px #8755ff20}
+.admin-box h2{margin:0 0 8px}.admin-muted{color:#aaa3bc;font-size:12px;line-height:1.9}.admin-input{width:100%;margin:12px 0;background:#ffffff0b;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;font:inherit;outline:none}.admin-btn{border:1px solid #b99aff55;background:#9b69ff22;color:#f4edff;border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer;margin:5px 4px 5px 0}.admin-btn.danger{border-color:#ff777755;background:#ff55551a}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.admin-item{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0;background:#ffffff06}.admin-item p{margin:7px 0;overflow-wrap:anywhere}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.admin-error{color:#ff9aaf;font-size:12px;min-height:20px}
+</style>
+</head>
+<body>
+<canvas id="universe"></canvas><div class="noise"></div>
+<div class="cursor" id="cursor"></div><div class="cursor-aura" id="aura"></div>
+<div class="portal-transition" id="transition"></div><div class="toast" id="toast"></div>
+<header>
+  <div class="brand">AVYRON</div>
+  <nav><a href="#experience">تجربه</a><a href="#technology">فناوری</a><a href="#journal">مجله</a><a href="#categories">دسته‌بندی‌ها</a><a href="#about">درباره ما</a></nav>
+  <div class="header-actions"><button class="header-search" id="savedToggle" type="button" aria-label="مقاله‌های ذخیره‌شده">☆ ذخیره‌ها</button><a class="header-cta magnetic" href="#journal">ورود به جهان AVYRON ↗</a></div>
+</header>
+<main>
+<section class="hero">
+  <div class="portal-wrap"><div class="portal"></div><div class="portal"></div><div class="portal"></div></div>
+  <div>
+    <div class="eyebrow"><i class="pulse-dot"></i> A NEW DIGITAL REALITY · 2026</div>
+    <h1>AVYRON</h1>
+    <p>مرز میان فناوری، خیال و واقعیت را کنار بزن. به تجربه‌ای وارد شو که برای دیده‌شدن ساخته نشده؛ برای کشف‌شدن ساخته شده است.</p>
+    <div class="hero-actions"><a class="btn primary magnetic" href="#experience">کشف تجربه <span>↗</span></a><a class="btn magnetic" href="#journal">کاوش محتوا</a></div>
+  </div>
+  <div class="scroll-hint">SCROLL TO EXPLORE</div>
+</section>
+<section class="content" id="experience">
+  <div class="section-head reveal"><div><div class="kicker">01 / THE EXPERIENCE</div><h2>قوانین رابط کاربری را فراموش کن.</h2></div><p>هر سطح، واکنش دارد. هر حرکت، اثری به‌جا می‌گذارد. اینجا رابط کاربری یک تصویر ثابت نیست؛ یک محیط زنده است.</p></div>
+  <div class="grid">
+    <article class="glass feature reveal tilt"><span class="number">EX.001</span><div class="icon">◉</div><h3>Phantom Field</h3><p>هاله موس و رد نورانی ذرات، محیط را به حرکت تو حساس می‌کنند.</p></article>
+    <article class="glass feature reveal tilt"><span class="number">EX.002</span><div class="icon">⌁</div><h3>Gravity Interface</h3><p>کارت‌ها با میدان مغناطیسی ظریف به اشاره‌گر نزدیک می‌شوند و عمق می‌گیرند.</p></article>
+    <article class="glass feature reveal tilt"><span class="number">EX.003</span><div class="icon">⟁</div><h3>Liquid Dimensions</h3><p>لایه‌های شفاف، نور و بازتاب را با حرکت و موقعیت تعامل ترکیب می‌کنند.</p></article>
+  </div>
+  <div class="showcase">
+    <div class="glass showcase-main reveal tilt"><div><div class="kicker">CORE / 001</div><h2>هسته‌ای از جنس ناشناخته</h2><p style="color:#aaa3bc;font-size:13px;line-height:2;max-width:420px">یک جهان کوچک از نور، سایه و هندسه؛ با واکنش‌های زنده و عمق چندلایه.</p></div><div class="orb"></div></div>
+    <div class="showcase-side">
+      <div class="glass mini reveal tilt"><div class="kicker">SYSTEM STATUS</div><strong>ONLINE<span style="color:#8eecce"> ●</span></strong><span>تجربه تعاملی فعال است</span><div class="bar"><i></i></div></div>
+      <div class="glass mini reveal tilt"><div class="kicker">DIMENSION</div><strong>∞ <span style="font-size:14px;color:#b99aff">/ UNDEFINED</span></strong><span>فراتر از الگوهای تکراری</span><div class="bar"><i style="width:65%"></i></div></div>
+    </div>
+  </div>
+</section>
+<section class="content" id="technology">
+  <div class="section-head reveal"><div><div class="kicker">02 / THE ENGINE</div><h2>تکنولوژی در خدمت حس.</h2></div><p>ترکیبی از حرکت نرم، عمق بصری، نورپردازی پویا و تعامل مستقیم؛ با توجه به عملکرد و دسترس‌پذیری.</p></div>
+  <div class="grid">
+    <article class="glass feature reveal tilt"><div class="icon">✳</div><h3>Quantum Particles</h3><p>ذرات پس‌زمینه با یک میدان حرکتی آرام به موقعیت موس پاسخ می‌دهند.</p></article>
+    <article class="glass feature reveal tilt"><div class="icon">◈</div><h3>Chromatic Shift</h3><p>هاله‌های رنگی و شکست نور کنترل‌شده، بدون شلوغ‌کردن محتوا.</p></article>
+    <article class="glass feature reveal tilt"><div class="icon">⤢</div><h3>Portal Navigation</h3><p>حرکت بین بخش‌ها با گذار دایره‌ای الهام‌گرفته از درگاه‌های فضایی.</p></article>
+  </div>
+</section>
+<section class="content" id="journal">
+  <div class="section-head reveal"><div><div class="kicker">03 / THE JOURNAL</div><h2>از جهان AVYRON بخوان.</h2></div><p>مقاله‌های آموزشی و تحلیلی درباره فناوری، طراحی، هوش مصنوعی و دنیای دیجیتال؛ با امکان جست‌وجو، فیلتر و ذخیره برای مطالعه بعدی.</p></div>
+  <div class="journal-tools reveal">
+    <label class="journal-search"><span>⌕</span><input id="articleSearch" type="search" placeholder="جست‌وجو در مقاله‌ها..." aria-label="جست‌وجو در مقاله‌ها"></label>
+    <div class="journal-filters" id="journalFilters">
+      <button class="filter-chip active" data-filter="همه">همه مطالب</button>
+      <button class="filter-chip" data-filter="هوش مصنوعی">هوش مصنوعی</button>
+      <button class="filter-chip" data-filter="امنیت دیجیتال">امنیت دیجیتال</button>
+      <button class="filter-chip" data-filter="ویندوز">ویندوز</button>
+      <button class="filter-chip" data-filter="لینوکس">لینوکس</button>
+      <button class="filter-chip" data-filter="سخت‌افزار">سخت‌افزار</button>
+      <button class="filter-chip" data-filter="اینترنت">اینترنت</button>
+      <button class="filter-chip" data-filter="طراحی">طراحی</button>
+    </div>
+  </div>
+  <div class="grid journal-grid" id="articleGrid"></div>
+  <div class="journal-empty" id="journalEmpty" hidden>مقاله‌ای با این جست‌وجو پیدا نشد.</div>
+</section>
+<section class="content" id="categories">
+  <div class="section-head reveal"><div><div class="kicker">04 / EXPLORE TOPICS</div><h2>جهان‌های دانش.</h2></div><p>هر موضوع یک مسیر تازه برای یادگیری است. یک دسته را انتخاب کن تا مقاله‌های مرتبط نمایش داده شوند.</p></div>
+  <div class="grid category-grid">
+    <button class="glass category-card reveal tilt" data-category="هوش مصنوعی"><span>✳</span><b>هوش مصنوعی</b><small>مدل‌ها، ابزارها و آینده</small><i>↗</i></button>
+    <button class="glass category-card reveal tilt" data-category="امنیت دیجیتال"><span>⌑</span><b>امنیت دیجیتال</b><small>حریم خصوصی و امنیت</small><i>↗</i></button>
+    <button class="glass category-card reveal tilt" data-category="ویندوز"><span>▦</span><b>ویندوز</b><small>آموزش و ترفندها</small><i>↗</i></button>
+    <button class="glass category-card reveal tilt" data-category="لینوکس"><span>⌘</span><b>لینوکس</b><small>متن‌باز و توسعه</small><i>↗</i></button>
+    <button class="glass category-card reveal tilt" data-category="سخت‌افزار"><span>◈</span><b>سخت‌افزار</b><small>قطعات و معماری</small><i>↗</i></button>
+    <button class="glass category-card reveal tilt" data-category="اینترنت"><span>◎</span><b>اینترنت</b><small>شبکه و وب</small><i>↗</i></button>
+  </div>
+</section>
+<section class="content" id="about">
+  <div class="glass about-panel reveal">
+    <div class="kicker">05 / ABOUT AVYRON</div><h2>دانستن، آغاز ساختن است.</h2>
+    <p>AVYRON یک مجله مستقل برای کنجکاوان دنیای فناوری است. هدف ما ساده است: موضوعات پیچیده را قابل‌فهم کنیم، مسیر یادگیری را کوتاه‌تر کنیم و ایده‌های تازه را در دسترس همه قرار دهیم.</p>
+    <div class="about-points"><span>✦ محتوای آموزشی</span><span>✦ روایت قابل‌فهم</span><span>✦ نگاه رو به آینده</span></div>
+  </div>
+</section>
+
+<section class="content" id="comedy">
+ <div class="comedy-zone reveal">
+  <div class="kicker">06 / THE ABSURDITY DEPARTMENT</div>
+  <h2>وزارت امور خنده و فناوری 😂</h2>
+  <p class="comedy-intro">اینجا جدی‌ترین جای غیرجدی اینترنت است. لطفاً قبل از ورود، مغز خود را روی حالت پرواز بگذارید؛ احتمال برخورد با شوخی‌های بی‌منطق وجود دارد.</p>
+  <div class="joke-grid">
+   <div class="joke-card"><b>🤖 هوش مصنوعی</b>به هوش مصنوعی گفتم یه شوخی بگو؛ گفت: «درخواست شما در صف پردازش است.» هنوز منتظرم.</div>
+   <div class="joke-card"><b>💻 برنامه‌نویسی</b>برنامه‌نویس چرا از آسانسور استفاده نمی‌کنه؟ چون ترجیح می‌ده خودش level رو بالا ببره!</div>
+   <div class="joke-card"><b>🌐 اینترنت</b>اینترنت من انقدر کُنده که وقتی سرچ می‌کنم «سلام»، جواب میاد: «علیک... صبر کن هنوز دارم تایپ می‌کنم.»</div>
+   <div class="joke-card"><b>🖥️ کامپیوتر</b>کامپیوترم گفت حافظه‌ام پره؛ گفتم خاطرات خوب رو پاک کن. گفت: «چیزی پیدا نشد.»</div>
+  </div>
+  <h3>🎤 تریبون آزادِ شوخی‌های مشکوک</h3>
+  <p class="comedy-intro">بهترین، بدترین یا عجیب‌ترین شوخی‌ات را بنویس. این دیدگاه‌ها فقط در همین مرورگر ذخیره می‌شوند.</p>
+  <form class="comedy-form" id="comedyForm">
+   <input id="comedyName" maxlength="30" placeholder="اسم مستعار (مثلاً استاد هنگ)" aria-label="اسم مستعار" required>
+   <textarea id="comedyText" maxlength="400" placeholder="یه چیزی بگو که حتی مودم هم بخنده..." aria-label="متن دیدگاه" required></textarea>
+   <button class="btn primary" type="submit">ارسال شوخی 🚀</button>
+  </form>
+  <div class="comedy-comments" id="comedyComments" aria-live="polite"></div>
+  <div class="comedy-foot" id="comedyCount">۰ دیدگاه ثبت شده · نسخه محلی AVYRON</div>
+ </div>
+</section>
+
+<section class="content" style="padding-top:20px">
+  <div class="glass newsletter reveal"><div class="kicker">JOIN THE SIGNAL</div><h2>از جهان AVYRON جا نمان.</h2><p>برای دریافت تازه‌ترین مقاله‌ها و تجربه‌ها عضو خبرنامه شو.</p><form class="subscribe" id="subscribe"><input type="email" id="newsletterEmail" placeholder="ایمیل تو" aria-label="ایمیل" required><button class="btn primary" type="submit">عضویت در خبرنامه ↗</button></form><small class="newsletter-note" id="newsletterNote">ثبت‌نام در این نسخه به‌صورت محلی در مرورگر ذخیره می‌شود.</small></div>
+</section>
+</main>
+<div class="reader-modal" id="readerModal" aria-hidden="true">
+  <div class="reader-backdrop" id="readerBackdrop"></div>
+  <article class="reader-window glass">
+    <button class="reader-close" id="readerClose" type="button">✕ بستن</button>
+    <div class="kicker" id="readerCategory">AVYRON JOURNAL</div>
+    <h2 id="readerTitle"></h2>
+    <div class="reader-meta" id="readerMeta"></div>
+    <div class="reader-content" id="readerContent"></div>
+    <button class="btn save-article" id="saveArticle" type="button">☆ ذخیره مقاله</button>
+  </article>
+</div>
+<footer><b>AVYRON</b><span>BEYOND THE DIGITAL DIMENSION</span><span>© 2026 AVYRON · تجربه محتوایی محلی</span><button class="admin-launch" id="adminLaunch" type="button">ورود مدیران</button></footer>
+<div class="admin-overlay" id="adminOverlay" aria-hidden="true">
+ <section class="admin-box" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="admin-top"><div><div class="kicker">AVYRON CONTROL CENTER</div><h2 id="adminTitle">پنل مدیریت</h2></div><button class="admin-btn" id="adminClose" type="button">✕ بستن</button></div>
+  <div id="adminLogin">
+   <p class="admin-muted">برای ورود، رمز مدیریت را وارد کن.</p>
+   <form id="adminLoginForm"><input class="admin-input" id="adminPassword" type="password" placeholder="رمز عبور" autocomplete="current-password" required><button class="admin-btn" type="submit">ورود به پنل ←</button></form>
+   <div class="admin-error" id="adminError" role="status"></div>
+  </div>
+  <div id="adminDashboard" hidden>
+   <p class="admin-muted">مدیریت دیدگاه‌های بخش طنز و درخواست‌های خبرنامه در این مرورگر.</p>
+   <div class="admin-tabs"><button class="admin-btn" data-admin-tab="comments">مدیریت کامنت‌ها</button><button class="admin-btn" data-admin-tab="newsletter">اعضای خبرنامه</button><button class="admin-btn danger" id="adminLogout">خروج مدیر</button></div>
+   <div id="adminContent"></div>
+  </div>
+  <p class="admin-muted" style="margin-top:18px">این پنل در نسخه HTML محلی است؛ برای امنیت واقعی و مدیریت مشترک روی Render باید احراز هویت سمت سرور اضافه شود.</p>
+ </section>
+</div>
+<script>
+(()=> {
+ const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+ const canvas=$('#universe'),ctx=canvas.getContext('2d');let w,h,dpr=Math.min(devicePixelRatio||1,2),points=[],mouse={x:-1000,y:-1000};
+ function resize(){w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);points=Array.from({length:Math.min(105,Math.floor(w*h/12500))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.24,vy:(Math.random()-.5)*.24,r:Math.random()*1.5+.35,a:Math.random()*.55+.12}))}
+ addEventListener('resize',resize);resize();
+ function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<points.length;i++){let p=points[i],dx=mouse.x-p.x,dy=mouse.y-p.y,dist=Math.hypot(dx,dy);if(dist<135){p.vx-=dx/(dist+1)*.006;p.vy-=dy/(dist+1)*.006}p.x+=p.vx;p.y+=p.vy;p.vx*=.995;p.vy*=.995;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(190,157,255,${p.a})`;ctx.fill();for(let j=i+1;j<points.length;j++){let q=points[j],dd=Math.hypot(p.x-q.x,p.y-q.y);if(dd<95){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(151,117,220,${(1-dd/95)*.10})`;ctx.lineWidth=.6;ctx.stroke()}}}requestAnimationFrame(draw)}draw();
+ const cur=$('#cursor'),aura=$('#aura');let ax=0,ay=0,cx=0,cy=0,lastTrail=0;
+ addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px');cx=e.clientX;cy=e.clientY;if(matchMedia('(pointer:fine)').matches){cur.style.left=cx+'px';cur.style.top=cy+'px';if(performance.now()-lastTrail>35){let t=document.createElement('i');t.className='trail';t.style.left=cx+'px';t.style.top=cy+'px';document.body.append(t);setTimeout(()=>t.remove(),700);lastTrail=performance.now()}}});
+ (function follow(){ax+=(cx-ax)*.16;ay+=(cy-ay)*.16;aura.style.left=ax+'px';aura.style.top=ay+'px';requestAnimationFrame(follow)})();
+ $$('a,button,input').forEach(el=>{el.addEventListener('mouseenter',()=>aura.classList.add('active'));el.addEventListener('mouseleave',()=>aura.classList.remove('active'))});
+ // Magnetic buttons
+ $$('.magnetic').forEach(el=>{el.addEventListener('pointermove',e=>{if(innerWidth<700)return;let r=el.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);el.style.transform=`translate(${dx*.13}px,${dy*.18}px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+ // 3D tilt + localized light
+ $$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{if(innerWidth<700)return;let r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,rx=(y/r.height-.5)*-5,ry=(x/r.width-.5)*7;el.style.setProperty('--lx',x+'px');el.style.setProperty('--ly',y+'px');el.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+ // Scroll reveals
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));
+ // Portal-like navigation transition
+ $$('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{let target=$(link.getAttribute('href'));if(!target)return;e.preventDefault();$('#transition').classList.add('go');setTimeout(()=>{target.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#transition').classList.remove('go'),180)},360)}));
+ const toast=(msg)=>{let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)};
+ $$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('این بخش نمایشی است؛ مقاله واقعی را بعداً اضافه می‌کنیم.')}));
+ // Newsletter submission is handled by the complete local signup module below.
+})();
+</script>
+
+<script>
+(()=> {
+ const articles = [
+ {id:'ai',cat:'هوش مصنوعی',time:'۸ دقیقه مطالعه',title:'هوش مصنوعی چگونه آینده اینترنت را تغییر می‌دهد؟',desc:'از جست‌وجوی هوشمند تا ابزارهای خلاق؛ نگاهی روشن به تحول تجربه آنلاین.',intro:'هوش مصنوعی در حال تغییر شیوه جست‌وجو، تولید محتوا و تعامل ما با اینترنت است. این تحول فقط به ابزارهای تازه محدود نمی‌شود؛ بلکه شکل تجربه دیجیتال را از پایه دگرگون می‌کند.',sections:[['از جست‌وجو تا پاسخ','موتورهای جست‌وجوی سنتی معمولاً فهرستی از صفحه‌ها را نمایش می‌دهند. سامانه‌های هوشمند می‌توانند پرسش را بهتر تحلیل کنند، اطلاعات را خلاصه کنند و مسیر رسیدن به پاسخ را کوتاه‌تر سازند. با این حال، بررسی منبع و اعتبار پاسخ همچنان ضروری است.'],['تولید محتوا و خلاقیت','ابزارهای هوش مصنوعی در نوشتن پیش‌نویس، ساخت تصویر، ترجمه و ایده‌پردازی کمک می‌کنند. بهترین نتیجه زمانی به دست می‌آید که انسان هدف، زمینه و معیار کیفیت را مشخص کند و خروجی را بازبینی کند.'],['تجربه‌های شخصی‌سازی‌شده','پیشنهاد محتوا، آموزش تطبیقی و دستیارهای دیجیتال می‌توانند تجربه وب را متناسب‌تر کنند. در کنار این مزیت، شفافیت درباره داده‌های جمع‌آوری‌شده و امکان کنترل تنظیمات حریم خصوصی اهمیت زیادی دارد.'],['چالش‌ها و مسئولیت‌ها','اطلاعات نادرست، سوگیری، نقض حریم خصوصی و وابستگی بیش از اندازه از چالش‌های مهم هستند. استفاده آگاهانه یعنی پاسخ‌های مهم را با منابع معتبر تطبیق دهیم و اطلاعات حساس را بی‌دلیل در ابزارها وارد نکنیم.'],['جمع‌بندی','آینده اینترنت احتمالاً ترکیبی از جست‌وجوی هوشمند، ابزارهای خلاق و تجربه‌های تعاملی خواهد بود. مهارت مهم کاربران آینده، پرسیدن سؤال‌های دقیق و ارزیابی انتقادی پاسخ‌هاست.']]},
+ {id:'security',cat:'امنیت دیجیتال',time:'۶ دقیقه مطالعه',title:'چطور از حریم خصوصی خود در اینترنت مراقبت کنیم؟',desc:'اصول ساده‌ای که به امن‌تر شدن حساب‌ها و اطلاعات شخصی کمک می‌کنند.',intro:'امنیت دیجیتال مجموعه‌ای از عادت‌های ساده و پیوسته است. لازم نیست متخصص امنیت باشیم تا ریسک‌های روزمره را کاهش دهیم؛ کافی است چند اصل پایه را جدی بگیریم.',sections:[['رمزهای عبور قوی و متفاوت','برای هر حساب مهم، گذرواژه‌ای طولانی و منحصربه‌فرد انتخاب کنید. استفاده دوباره از یک رمز باعث می‌شود افشای یک حساب، حساب‌های دیگر را هم در معرض خطر قرار دهد. یک مدیر گذرواژه معتبر می‌تواند به مدیریت امن آن‌ها کمک کند.'],['تأیید هویت دومرحله‌ای','در صورت امکان تأیید دومرحله‌ای را فعال کنید. این قابلیت یک لایه محافظتی اضافه می‌کند و بهتر است از روش‌های امن و پشتیبانی‌شده سرویس استفاده شود.'],['شناخت پیام‌های مشکوک','روی پیوندهای ناشناس عجله‌ای کلیک نکنید. نشانی فرستنده، دامنه وب‌سایت و درخواست‌های غیرمعمول برای اطلاعات یا پرداخت را بررسی کنید.'],['به‌روزرسانی و پشتیبان‌گیری','سیستم‌عامل، مرورگر و برنامه‌ها را به‌روز نگه دارید. از فایل‌های مهم نسخه پشتیبان تهیه کنید و آن را در محلی جداگانه نگه دارید.'],['جمع‌بندی','حریم خصوصی با تصمیم‌های کوچک ساخته می‌شود: داده کمتر به اشتراک بگذارید، مجوز برنامه‌ها را بررسی کنید و برای هر حساب رمز جداگانه داشته باشید.']]},
+ {id:'linux',cat:'لینوکس',time:'۷ دقیقه مطالعه',title:'لینوکس چیست و چرا دنیای فناوری به آن وابسته است؟',desc:'آشنایی با سیستم‌عامل متن‌باز و نقش آن در سرورها، توسعه و رایانه‌ها.',intro:'لینوکس خانواده‌ای از سیستم‌عامل‌های متن‌باز است که در سرورها، ابررایانه‌ها، ابزارهای توسعه و حتی دستگاه‌های روزمره حضور دارد. انعطاف‌پذیری و جامعه توسعه‌دهندگان از دلایل محبوبیت آن هستند.',sections:[['هسته و توزیع چیست؟','هسته لینوکس بخش اصلی‌ای است که منابع سخت‌افزاری را مدیریت می‌کند. توزیع‌ها این هسته را همراه ابزارها، محیط گرافیکی و نرم‌افزارهای موردنیاز در قالب یک سیستم‌عامل آماده ارائه می‌کنند.'],['چرا متن‌باز بودن مهم است؟','متن‌باز بودن امکان بررسی، تغییر و توزیع کد را طبق مجوز پروژه فراهم می‌کند. این مدل به یادگیری، همکاری و ساخت راهکارهای متناسب با نیازهای مختلف کمک می‌کند.'],['کاربردهای لینوکس','از سرورهای وب و زیرساخت ابری تا برنامه‌نویسی و رایانه‌های شخصی، لینوکس در محیط‌های متنوع استفاده می‌شود.'],['انتخاب توزیع مناسب','برای شروع، توزیع‌هایی با مستندات روشن و جامعه کاربری فعال انتخاب خوبی هستند. بهتر است پیش از نصب روی رایانه اصلی، محیط را در ماشین مجازی یا حالت زنده آزمایش کنید.'],['جمع‌بندی','لینوکس فقط یک سیستم‌عامل نیست؛ اکوسیستمی از ابزارها و جوامع مشارکتی است.']]},
+ {id:'windows',cat:'ویندوز',time:'۵ دقیقه مطالعه',title:'ویندوز ۱۱؛ قابلیت‌هایی برای کار روزانه',desc:'چند قابلیت داخلی برای مدیریت پنجره‌ها، دسکتاپ و حریم خصوصی.',intro:'ویندوز ۱۱ ابزارهای متنوعی برای مدیریت پنجره‌ها، جست‌وجو و نظم‌دهی به کارها دارد. شناخت قابلیت‌های داخلی می‌تواند تجربه روزانه را روان‌تر کند.',sections:[['چیدمان پنجره‌ها','قابلیت Snap Layouts به شما اجازه می‌دهد پنجره‌ها را در الگوهای مختلف کنار هم قرار دهید. برای نمایش گزینه‌ها، نشانگر را روی دکمه بزرگ‌نمایی پنجره ببرید.'],['دسکتاپ‌های مجازی','برای جدا کردن کارها می‌توانید چند دسکتاپ مجازی بسازید؛ مثلاً یکی برای درس و دیگری برای پروژه‌های شخصی.'],['تنظیمات حریم خصوصی','در بخش Privacy & security مجوزهای برنامه‌ها را مرور کنید و دسترسی‌هایی را که نیاز ندارند محدود کنید.'],['جمع‌بندی','با شناخت قابلیت‌های داخلی ویندوز، بدون نصب ابزارهای اضافی می‌توان محیط کاری مرتب‌تری ساخت.']]},
+ {id:'hardware',cat:'سخت‌افزار',time:'۶ دقیقه مطالعه',title:'قطعات اصلی کامپیوتر چه وظیفه‌ای دارند؟',desc:'شناخت CPU، رم، ذخیره‌سازی و کارت گرافیک به زبان ساده.',intro:'شناخت نقش قطعات اصلی کمک می‌کند مشخصات سیستم را بهتر بخوانیم و درباره ارتقا تصمیم آگاهانه‌تری بگیریم.',sections:[['پردازنده','CPU دستورها و محاسبات عمومی را اجرا می‌کند. تعداد هسته‌ها، معماری و سرعت پردازش در کنار نوع کاربری اهمیت دارند.'],['حافظه رم','RAM فضای کاری سریع و موقت برنامه‌های در حال اجراست. ظرفیت مناسب به نوع نرم‌افزارها و تعداد کارهای هم‌زمان بستگی دارد.'],['ذخیره‌سازی','SSD معمولاً سرعت بارگذاری بالاتری نسبت به هارددیسک مکانیکی دارد. ظرفیت و دوام نیز در انتخاب مهم‌اند.'],['کارت گرافیک','GPU برای پردازش گرافیکی، بازی، طراحی سه‌بعدی و برخی محاسبات موازی کاربرد دارد.'],['جمع‌بندی','عملکرد رایانه حاصل هماهنگی قطعات است؛ بنابراین بهتر است کل سیستم را متناسب با نیاز بررسی کنیم.']]},
+ {id:'internet',cat:'اینترنت',time:'۵ دقیقه مطالعه',title:'وب‌سایت‌ها چگونه از مرورگر تا سرور کار می‌کنند؟',desc:'مسیر ساده‌ای از دامنه و DNS تا HTML و مرورگر.',intro:'هر بار که نشانی یک وب‌سایت را وارد می‌کنید، چند مرحله فنی پشت‌سرهم انجام می‌شود تا صفحه روی نمایشگر شما ظاهر شود.',sections:[['نام دامنه و DNS','DNS نام دامنه را به نشانی IP تبدیل می‌کند تا دستگاه بداند درخواست را به کجا بفرستد.'],['درخواست و پاسخ','مرورگر با استفاده از پروتکل‌هایی مانند HTTPS به سرور درخواست می‌فرستد و سرور فایل‌ها یا داده موردنیاز را پاسخ می‌دهد.'],['HTML و CSS و JavaScript','HTML ساختار صفحه را مشخص می‌کند، CSS ظاهر آن را می‌سازد و JavaScript رفتارهای تعاملی را مدیریت می‌کند.'],['جمع‌بندی','وب حاصل همکاری استانداردها، مرورگرها، سرورها و شبکه است؛ درک این مسیر پایه خوبی برای یادگیری طراحی وب است.']]},
+ {id:'design',cat:'طراحی',time:'۴ دقیقه مطالعه',title:'فراتر از شیشه؛ طراحی با عمق و نور',desc:'چطور لایه‌ها، بازتاب و حرکت حس فضا ایجاد می‌کنند؟',intro:'طراحی شیشه‌ای زمانی موفق است که فقط تزئین نباشد؛ باید سلسله‌مراتب، خوانایی و حس عمق را بهتر کند.',sections:[['لایه‌بندی هدفمند','شفافیت و محوشدگی می‌توانند سطح‌ها را از هم جدا کنند. اگر همه عناصر شفاف باشند، هیچ‌کدام برجسته نخواهند شد.'],['نور و بازتاب','نورهای رنگی باید به هدایت نگاه کمک کنند و در پس‌زمینه بمانند تا متن و کنترل‌ها خوانا باشند.'],['حرکت معنادار','انیمیشن باید بازخورد بدهد، رابطه میان بخش‌ها را نشان دهد و امکان کاهش حرکت برای کاربران حساس فراهم باشد.'],['جمع‌بندی','عمق بصری از ترکیب تضاد، فاصله، نور و حرکت کنترل‌شده به دست می‌آید.']]}
+ ];
+ const grid=document.getElementById('articleGrid'), search=document.getElementById('articleSearch'), empty=document.getElementById('journalEmpty');
+ let activeFilter='همه', current=null;
+ const savedKey='avyron_saved_articles_v1';
+ const getSaved=()=>{try{return JSON.parse(localStorage.getItem(savedKey)||'[]')}catch(e){return []}};
+ const toastMsg=(msg)=>{const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)};
+ function render(){
+   const q=(search.value||'').trim().toLocaleLowerCase('fa');
+   const list=articles.filter(a=>(activeFilter==='همه'||a.cat===activeFilter)&&(!q||(a.title+' '+a.cat+' '+a.desc+' '+a.intro).toLocaleLowerCase('fa').includes(q)));
+   grid.innerHTML=list.map((a,i)=>`<article class="glass article reveal tilt"><div class="article-visual"><span>${String(i+1).padStart(2,'0')}</span></div><div class="article-body"><small>${a.cat.toUpperCase()} · ${a.time.toUpperCase()}</small><h3>${a.title}</h3><p>${a.desc}</p><a class="read" href="#read-${a.id}" data-read="${a.id}">مطالعه مقاله ←</a></div></article>`).join('');
+   empty.hidden=list.length!==0;
+   grid.querySelectorAll('.reveal').forEach(el=>{if('IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.08}).observe(el)}else el.classList.add('visible')});
+   grid.querySelectorAll('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{if(innerWidth<700)return;const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;el.style.setProperty('--lx',x+'px');el.style.setProperty('--ly',y+'px');el.style.transform=`perspective(900px) rotateX(${(y/r.height-.5)*-4}deg) rotateY(${(x/r.width-.5)*6}deg) translateY(-3px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+ }
+ function openReader(id){const a=articles.find(x=>x.id===id);if(!a)return;current=id;document.getElementById('readerCategory').textContent=a.cat.toUpperCase()+' / AVYRON JOURNAL';document.getElementById('readerTitle').textContent=a.title;document.getElementById('readerMeta').textContent=a.time+' · AVYRON';document.getElementById('readerContent').innerHTML='<p>'+a.intro+'</p>'+a.sections.map(s=>'<h3>'+s[0]+'</h3><p>'+s[1]+'</p>').join('');updateSaveButton();const m=document.getElementById('readerModal');m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+ function closeReader(){const m=document.getElementById('readerModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ function updateSaveButton(){const b=document.getElementById('saveArticle'),is=getSaved().includes(current);b.textContent=is?'★ مقاله ذخیره شده':'☆ ذخیره مقاله';b.classList.toggle('saved',is)}
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-read]');if(a){e.preventDefault();openReader(a.dataset.read)}});
+ document.getElementById('readerClose').addEventListener('click',closeReader);document.getElementById('readerBackdrop').addEventListener('click',closeReader);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeReader()});
+ document.getElementById('saveArticle').addEventListener('click',()=>{let s=getSaved();s=s.includes(current)?s.filter(x=>x!==current):[...s,current];localStorage.setItem(savedKey,JSON.stringify(s));updateSaveButton();toastMsg(s.includes(current)?'مقاله به ذخیره‌ها اضافه شد.':'مقاله از ذخیره‌ها حذف شد.')});
+ search.addEventListener('input',render);
+ document.querySelectorAll('.filter-chip').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('.filter-chip').forEach(x=>x.classList.toggle('active',x===b));render()}));
+ document.querySelectorAll('.category-card').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.category;document.querySelectorAll('.filter-chip').forEach(x=>x.classList.toggle('active',x.dataset.filter===activeFilter));search.value='';render();document.getElementById('journal').scrollIntoView({behavior:'smooth'})}));
+ document.getElementById('savedToggle').addEventListener('click',()=>{activeFilter='همه';search.value='';document.querySelectorAll('.filter-chip').forEach(x=>x.classList.toggle('active',x.dataset.filter==='همه'));render();const saved=getSaved();if(!saved.length){toastMsg('هنوز مقاله‌ای ذخیره نکرده‌ای.');return}grid.innerHTML=articles.filter(a=>saved.includes(a.id)).map((a,i)=>`<article class="glass article"><div class="article-visual"><span>★</span></div><div class="article-body"><small>${a.cat} · ${a.time}</small><h3>${a.title}</h3><p>${a.desc}</p><a class="read" href="#saved-${a.id}" data-read="${a.id}">مطالعه مقاله ←</a></div></article>`).join('');empty.hidden=!!saved.length;document.getElementById('journal').scrollIntoView({behavior:'smooth'})});
+ document.getElementById('subscribe').addEventListener('submit',e=>{e.preventDefault();const email=document.getElementById('newsletterEmail').value.trim();let list=[];try{list=JSON.parse(localStorage.getItem('avyron_newsletter_v1')||'[]')}catch(err){}if(!list.includes(email))list.push(email);localStorage.setItem('avyron_newsletter_v1',JSON.stringify(list));document.getElementById('newsletterNote').textContent='درخواست عضویت در همین مرورگر ذخیره شد. برای ارسال واقعی خبرنامه باید سرویس ایمیل و بک‌اند متصل شود.';toastMsg('درخواست عضویت به‌صورت محلی ذخیره شد.');e.target.reset()});
+ render();
+})();
+</script>
+
+
+<script>
+(()=>{
+ const key='avyron_comedy_comments_v1';
+ const form=document.getElementById('comedyForm');
+ if(!form)return;
+ const list=document.getElementById('comedyComments');
+ const count=document.getElementById('comedyCount');
+ const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+ const read=()=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
+ function render(){const items=read();list.replaceChildren();if(!items.length){const empty=document.createElement('div');empty.className='comedy-empty';empty.textContent='هنوز کسی شوخی نکرده؛ سکوتی سنگین‌تر از صدای فن لپ‌تاپ...';list.append(empty)}else{items.slice().reverse().forEach(item=>{const card=document.createElement('article');card.className='comedy-comment';const name=document.createElement('strong');name.textContent='😂 '+item.name;const body=document.createElement('p');body.textContent=item.text;card.append(name,body);list.append(card)})}count.textContent=fa(items.length)+' دیدگاه ثبت شده · ذخیره‌شده فقط در همین مرورگر';}
+ form.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('comedyName').value.trim();const text=document.getElementById('comedyText').value.trim();if(!name||!text)return;const items=read();items.push({name:name.slice(0,30),text:text.slice(0,400),createdAt:Date.now()});try{localStorage.setItem(key,JSON.stringify(items.slice(-100)))}catch(err){count.textContent='فضای ذخیره‌سازی مرورگر در دسترس نیست.';return}form.reset();render()});
+ render();
+})();
+</script>
+
+<script>
+(()=>{
+ const overlay=document.getElementById('adminOverlay'),launch=document.getElementById('adminLaunch'),close=document.getElementById('adminClose');
+ const login=document.getElementById('adminLogin'),dashboard=document.getElementById('adminDashboard'),form=document.getElementById('adminLoginForm'),pass=document.getElementById('adminPassword'),error=document.getElementById('adminError'),content=document.getElementById('adminContent');
+ const commentsKey='avyron_comedy_comments_v1',newsKey='avyron_newsletter_v1';let activeTab='comments';
+ const read=(key)=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
+ const write=(key,v)=>localStorage.setItem(key,JSON.stringify(v));
+ function open(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');login.hidden=false;dashboard.hidden=true;pass.value='';error.textContent='';setTimeout(()=>pass.focus(),80)}
+ function shut(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}
+ function render(){content.replaceChildren();if(activeTab==='comments'){
+  const items=read(commentsKey);const heading=document.createElement('h3');heading.textContent='دیدگاه‌ها ('+items.length+')';content.append(heading);
+  if(!items.length){const p=document.createElement('p');p.className='admin-muted';p.textContent='هنوز دیدگاهی ثبت نشده است.';content.append(p)}
+  items.forEach((item,index)=>{const card=document.createElement('article');card.className='admin-item';const name=document.createElement('strong');name.textContent=item.name||'ناشناس';const body=document.createElement('p');body.textContent=item.text||'';const del=document.createElement('button');del.className='admin-btn danger';del.textContent='حذف دیدگاه';del.addEventListener('click',()=>{const current=read(commentsKey);current.splice(index,1);write(commentsKey,current);render();document.dispatchEvent(new Event('avyron-comments-updated'))});card.append(name,body,del);content.append(card)});
+  if(items.length){const clear=document.createElement('button');clear.className='admin-btn danger';clear.textContent='حذف همه دیدگاه‌ها';clear.addEventListener('click',()=>{if(confirm('همه دیدگاه‌ها حذف شوند؟')){write(commentsKey,[]);render();document.dispatchEvent(new Event('avyron-comments-updated'))}});content.append(clear)}
+ }else{const items=read(newsKey);const heading=document.createElement('h3');heading.textContent='اعضای خبرنامه ('+items.length+')';content.append(heading);if(!items.length){const p=document.createElement('p');p.className='admin-muted';p.textContent='هنوز عضوی ثبت نشده است.';content.append(p)}items.forEach((email,index)=>{const row=document.createElement('div');row.className='admin-item';const t=document.createElement('span');t.textContent=email;const del=document.createElement('button');del.className='admin-btn danger';del.textContent='حذف';del.addEventListener('click',()=>{const current=read(newsKey);current.splice(index,1);write(newsKey,current);render()});row.append(t,del);content.append(row)})}
+ }
+ launch.addEventListener('click',open);close.addEventListener('click',shut);overlay.addEventListener('click',e=>{if(e.target===overlay)shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+ form.addEventListener('submit',e=>{e.preventDefault();if(pass.value.trim().toLowerCase()==='avyron'){login.hidden=true;dashboard.hidden=false;activeTab='comments';render()}else{error.textContent='رمز عبور اشتباه است.';pass.select()}});
+ document.querySelectorAll('[data-admin-tab]').forEach(btn=>btn.addEventListener('click',()=>{activeTab=btn.dataset.adminTab;render()}));
+ document.getElementById('adminLogout').addEventListener('click',()=>{login.hidden=false;dashboard.hidden=true;pass.value='';error.textContent='از پنل خارج شدی.'});
+ document.addEventListener('avyron-comments-updated',()=>{const count=document.getElementById('comedyCount');if(count){const n=read(commentsKey).length;count.textContent=new Intl.NumberFormat('fa-IR').format(n)+' دیدگاه ثبت شده · ذخیره‌شده فقط در همین مرورگر'};const list=document.getElementById('comedyComments');if(list){list.replaceChildren();const items=read(commentsKey);if(!items.length){const empty=document.createElement('div');empty.className='comedy-empty';empty.textContent='هنوز کسی شوخی نکرده؛ سکوتی سنگین‌تر از صدای فن لپ‌تاپ...';list.append(empty)}else items.slice().reverse().forEach(item=>{const card=document.createElement('article');card.className='comedy-comment';const name=document.createElement('strong');name.textContent='😂 '+item.name;const body=document.createElement('p');body.textContent=item.text;card.append(name,body);list.append(card)})}});
+})();
+</script>
+
+</body>
+</html>
